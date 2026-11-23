@@ -1,5 +1,3 @@
-# Terrain
-
 ![Sculpting terrain](https://raw.githubusercontent.com/MrKamil404/DZWorldEditor/main/docs/screenshots/sculpt.jpg)
 
 Raise, Lower, Smooth, Flatten, Noise, Ramp, **Set height** and **Terrain holes**; the tools are

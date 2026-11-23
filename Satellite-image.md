@@ -1,5 +1,3 @@
-# Satellite image
-
 ![The satellite tools](https://raw.githubusercontent.com/MrKamil404/DZWorldEditor/main/docs/screenshots/satellite.jpg)
 
 * **Bake objects** draws the objects as seen from above into the satellite image: the selected ones

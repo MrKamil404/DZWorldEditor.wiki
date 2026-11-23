@@ -1,5 +1,3 @@
-# Mission editor
-
 The **Mission** mode (key 9) edits the server mission of the map: the folder the server
 reads from `mpmissions\dayzOffline.<world>`. The mission lives in `mission\` of the project
 and is written there exactly as the server reads it. The mission editor is an experimental

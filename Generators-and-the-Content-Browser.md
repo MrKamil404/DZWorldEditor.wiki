@@ -1,5 +1,3 @@
-# Generators and the Content Browser
-
 ![The generator library](https://raw.githubusercontent.com/MrKamil404/DZWorldEditor/main/docs/screenshots/generators.jpg)
 
 The Content Browser at the bottom holds:

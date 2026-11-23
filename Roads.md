@@ -1,5 +1,3 @@
-# Roads
-
 ![Drawing roads](https://raw.githubusercontent.com/MrKamil404/DZWorldEditor/main/docs/screenshots/roads.jpg)
 
 * **Road** lays a road or a railway of the chosen type. Clicks set the points (**Points**), the road

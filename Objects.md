@@ -1,5 +1,3 @@
-# Objects
-
 ## Select
 
 Click selects an object, a drag selects with a box or a lasso. Shift or Ctrl with a click turns one

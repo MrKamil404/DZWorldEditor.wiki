@@ -1,5 +1,3 @@
-# Shapes and key points
-
 ## Shapes
 
 Polygons, lines and points that generators work on, in layers. They can be imported from SHP and

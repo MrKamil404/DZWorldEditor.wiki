@@ -1,5 +1,3 @@
-# Maps of real places
-
 ![The New project window for a real place](https://raw.githubusercontent.com/MrKamil404/DZWorldEditor/main/docs/screenshots/realplace.jpg)
 
 Choose **File > New project from a real place** (or **Real place** in the New project window) to

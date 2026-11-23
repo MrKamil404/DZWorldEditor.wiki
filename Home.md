@@ -1,5 +1,3 @@
-# Editor guide
-
 This guide walks through the window of DZ World Editor, the views, the tabs and the menus. Each
 tab has a page of its own:
 

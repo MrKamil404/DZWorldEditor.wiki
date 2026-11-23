@@ -1,5 +1,3 @@
-# Surfaces
-
 ![Painting surfaces](https://raw.githubusercontent.com/MrKamil404/DZWorldEditor/main/docs/screenshots/paint.jpg)
 
 Paints the surface mask with the layers of the project, which come from the surfaces of
