@@ -12,7 +12,7 @@ or a key: the data comes from free map services.
   * Sentinel-2 cloudless 2016: the whole world, 10 m pixels, CC BY 4.0 (may be published with
     its attribution);
   * national orthophotos, sharp and open, each only for its own country: Poland (Geoportal,
-    GUGiK), Czechia (ČÚZK), Austria (basemap.at) and the USA (USGS);
+    GUGiK), Czechia (ÄŚĂšZK), Austria (basemap.at) and the USA (USGS);
   * your own tile server: an address with `{z}`, `{x}` and `{y}`.
 
   The window shows the licence of each source and the attribution to give. Choose the pixel
@@ -37,7 +37,7 @@ or a key: the data comes from free map services.
   and land use are split further: `OSM leafy forests`, `OSM conifer forests`, `OSM fields`,
   `OSM meadows`, `OSM scrub`, `OSM built-up land`, `OSM sand` and `OSM rock`, and waterways into
   `OSM rivers` (rivers, canals) and `OSM streams` (streams, ditches). They are cut to
-  the map. Use them for generators, roads and masks. The data is © OpenStreetMap contributors
+  the map. Use them for generators, roads and masks. The data is Â© OpenStreetMap contributors
   (ODbL). Clearings inside a forest or a lake inside a meadow come in as holes of their shape:
   the mask and the forest generator leave them out. In the mask, smaller areas lie over larger
   ones, so a meadow inside a forest stays a meadow.
@@ -67,4 +67,3 @@ or a key: the data comes from free map services.
 * The map's latitude and longitude are set to the place, so the sun and stars are right in the
   game. Downloaded tiles are kept in `%LOCALAPPDATA%\DZWorldEditor\tiles`, so the same place
   downloads quickly the second time.
-

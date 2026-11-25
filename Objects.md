@@ -12,6 +12,11 @@ scales them.
 * **Move objects by dragging them**: an object held by its shape slides over the ground.
 * **Gizmo and turn centre** chooses where the gizmo stands and what the selection turns about: the average of the object positions (the default), the middle of the box that holds them, or the first selected object. Only positions count; the models are not looked into. **Shift and drag turns about the press** makes a Shift drag turn the selection about the spot of the ground where the button went down.
 * **Stick to the ground** tilts moved objects with the ground; **Align to the ground** does it now.
+* **Drop onto surface** (`End`) drops the selected objects onto the surface of objects under them
+  (such as roofs, tables or floors), or onto the terrain when nothing is below.
+* **Hide selected** (`Ctrl+H`), **Isolate selection** (`/`) and **Show hidden** (`Alt+H`, also in
+  the Edit menu) temporarily hide objects in the view while you work on a tight interior or dense
+  area. Hidden objects stay in the project and come back when shown or when the project is reopened.
 * **Duplicate** (Ctrl+D) and **Delete**. C copies the selection to the cursor, V copies the last
   selection there again.
 * **Copy direction**: click it, then click another object. The selection turns the way that object
@@ -48,9 +53,9 @@ scales them.
   * **Gap** sets the metres between copies and between joined neighbours; negative values overlap
     them.
   * **Row direction** turns the way the row goes (and its arrows) from the long side of the first
-    object, by any angle: drag the slider, type a value, or click 0°, 90°, 180° or -90°. For models
+    object, by any angle: drag the slider, type a value, or click 0Â°, 90Â°, 180Â° or -90Â°. For models
     whose copies belong another way, such as posts or gates.
-  * **Turn copies by 180° at random** and **Random turn ±°** turn the new copies about their own
+  * **Turn copies by 180Â° at random** and **Random turn Â±Â°** turn the new copies about their own
     middle, so a row shows both sides of a wall or looks less straight. The outlines while dragging
     show the turns the copies will get.
 * **Terrain under objects** adds a terrain modifier that levels the ground under the selection and
@@ -64,9 +69,20 @@ with several models each object takes one of them.
 
 ## Place
 
-Choose a model in the Content Browser and click on the terrain, or drag models onto the map.
-**Paint with a brush** places objects as you drag, with radius, spacing and **Density** (objects per 100 m² of the zone you paint). What you paint with the button held is one zone: each part of it gets its objects once, and holding still adds nothing more. **Skip spots taken by other objects** keeps the brush out of buildings and other larger objects. Random rotation, align to
+Choose a model in the Content Browser and click on the terrain, or drag models, presets or prefabs
+onto the map. Hovering in **Place one** mode or dragging from the Content Browser shows a live 3D
+ghost preview of the object. Click an already-selected item in the Content Browser again to deselect
+it and return to a normal cursor.
+Turn on **Place on top of objects** (in the Place panel, the **Surface** button next to **Ground**
+in the toolbar, or `Shift+End`) to snap newly placed or dragged models directly onto roofs, floors,
+shelves or other objects instead of the ground.
+**Paint with a brush** places objects as you drag, with radius, spacing and **Density** (objects per 100 mÂ˛ of the zone you paint). What you paint with the button held is one zone: each part of it gets its objects once, and holding still adds nothing more. **Skip spots taken by other objects** keeps the brush out of buildings and other larger objects. Random rotation, align to
 slope and a scale range apply to every object placed: each object gets a random size in the range.
 An **object preset** places one of several models with its own settings; while one is chosen,
 **Rotation and size** shows and changes the preset's settings.
 
+## DayZ Editor and Object Spawner
+
+`File > Import` and `File > Export` also read and write **DayZ Editor** (`.dze`) and
+**Object Spawner JSON** (`cfggameplay.json`) object lists, so scenes built in-game can be brought
+into the map or exported back out for a server.

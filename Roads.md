@@ -12,4 +12,3 @@
   level crossing.
 * **Objects** places objects along a line (fences, walls), **Line** draws a plain line, and **Edit
   routes** moves the points of existing roads.
-

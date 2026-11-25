@@ -53,4 +53,3 @@ the game, with its own grass (with previews), sounds and physics. **Change it fo
 surface of the game for this map. **Read the map's CfgSurfaces...** takes the surfaces of an existing
 config into the project. Export writes them to `surfaces/config.cpp` of the map, and the build packs
 it as `surfaces.pbo`.
-
