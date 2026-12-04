@@ -3,13 +3,43 @@
 The Content Browser at the bottom holds:
 
 * **Work drive**: every model of `P:\`, with thumbnails and a search.
-* **Built-in**: generators, presets and modifiers that come with the editor. They cannot be
-  changed, only duplicated. The forest presets are in **Built-in > Presets > Forests**.
+* **Built-in**: generators, object presets, prefabs and modifiers that come with the editor. They
+  cannot be changed, only duplicated. Forest presets are in **Built-in > Presets > Forests**, object
+  presets (walls and fences with rare damaged pieces, rocks, wrecks, debris, street props) in
+  **Built-in > Presets**, and ready-made scenes (*Bus stop*, *Forest camp*, *Hunting post*, *Road
+  checkpoint*, *Military outpost*, *Transformer station*) in **Built-in > Prefabs**.
 * **Library**: your own generators, presets and prefabs, in folders.
   To share them, right-click an item (or a folder, or the Library) and choose **Export to a file**.
   This makes a `.dzwelib` file. **Import from a file** adds the contents of such a file as new items,
   next to what you already have. A generator takes the object presets it uses along with it.
 * **My folders**: models and presets you collect yourself, and Terrain Builder template libraries.
+  It also keeps favourites: shortcuts to folders of the work drive, of the library or of the
+  built-in groups, and to generators, prefabs, forest presets, roads, biomes and modifiers.
+
+Above the grid, next to the search, the list chooses **All models**, **Trees and bushes** or
+**Other models**. The **proxy** button shows or hides models in folders named `proxy` (in any
+case), and those folders in the tree. They hold the small parts that buildings and vehicles place
+on themselves, like doors and lights. A `proxy` folder you open yourself always shows what is in
+it. The choice is kept for the next start.
+
+### Favourites in My folders
+
+A shortcut only points to a folder or an item. It does not copy anything, and removing it does
+not delete what it leads to.
+
+* To keep a folder, right-click it (in the tree on the left or in the grid) and choose
+  **Add to My folders**, or open it and click the star next to the **Up** button. The star turns
+  gold when the folder is already in My folders.
+* To keep an item, right-click it and choose **Add to folder**.
+* You can also drag folders and items onto **My folders** or onto one of your folders.
+* Choose **My folders** at the top of the menu to keep the shortcut at the top, or pick one of
+  your folders. Shortcuts to folders show in the tree under the folder they are in, with an arrow.
+* Drag a shortcut, model or preset from one of your folders to another to move it there. Hold
+  **Ctrl** while dropping to keep it in both.
+* Right-click a shortcut and choose **Remove from this folder** to take it away.
+
+Shortcuts are saved with your library, so they are there in every project. A shortcut whose
+folder or item is gone (for example a deleted library folder) is not shown.
 
 A generator is dropped on a shape, a road or the map (or select the shape first and double-click
 the generator). It appears in the outliner, where its settings can be changed and it can be run
@@ -24,20 +54,30 @@ this generator, the library, an object preset, or the built-in group.
 
 ![A forest generator and its settings in the Details](https://raw.githubusercontent.com/MrKamil404/DZWorldEditor/main/docs/screenshots/forest.jpg)
 
-The rules of Surface painting and of the Scatter generator have **More conditions** besides height
-and slope: hollows and ridges (how far the ground lies below the ground round it), wetness (where
-water runs and gathers), and the distance to water and to roads, each with ragged edges if wanted.
-Moss in wet hollows, reeds along the water, dry grass on the crests, verges by the roads.
+To plant a forest by hand instead, use the brush of the **Forest** tab (key `5`): it has the same
+options as the forest generator, and the tab also lists the forest generators of the map and the
+forest presets to drag onto a shape. See [Forest](Objects#forest).
+
+The Forest generator can grow rings of other presets behind its edge, see
+[Forest edge](Objects#forest).
+
+The rules of Surface painting, the Scatter generator and the Forest generator have **More
+conditions** besides height and slope: hollows and ridges (how far the ground lies below the ground
+round it), wetness (where water runs and gathers), and the distance to water and to roads, each with
+ragged edges if wanted. Moss in wet hollows, reeds along the water, dry grass on the crests, verges
+by the roads. Surface painting also includes **Biome presets** (Central Europe, Summer, Winter &
+Volcanic, Desert, Alpine) that match your existing layers automatically and can add any missing
+vanilla layers for you.
 
 | Generators | |
 | --- | --- |
-| Vegetation | Forest with extra presets and edges, area and line scatter methods |
-| Water | Rivers from the game's straight and bend models, ponds and lakes that dig their own basins |
-| Settlements and lines | Settlement, fence, power line |
-| Terrain | Terrain shape, hydraulic and thermal erosion, terraces, terrain along a line |
-| Surfaces and clean-up | Rule-based surface painting, removing objects by category or name |
-| Landscape | Coast, cliffs and rocks, fields |
-| Along roads | Road verges with bushes and signs, railway surroundings, wrecks and road decals |
+| Vegetation | Forest (including orchard, windthrow, tundra and dead forest presets), orchard and vineyard rows, tree alleys, area and line scatter |
+| Water | Rivers from the game's straight and bend models, ponds and lakes that dig their own basins, wetlands and marshes |
+| Settlements and lines | Settlement, grid areas (cemetery, parking lot, container yard), fence, power line, trenches, tourist trail |
+| Terrain | Terrain shape (including volcanic island, fjords, sand desert and karst), hydraulic and thermal erosion, terraces, terrain along a line |
+| Surfaces and clean-up | Rule-based surface painting (with biome presets), removing objects by category or name |
+| Landscape | Coast, cliffs and rocks, fields, wetland and marsh |
+| Along roads | Road verges with bushes and signs, railway surroundings, wrecks and road decals, road damage zones, roadblocks and checkpoints, tree alleys, objects on bends (guardrails), tourist trails |
 | Round buildings | Things round the buildings already on the map |
 
 * **Coast** paints beaches by the water and sand on the shallow sea floor (a layer named like sand,
@@ -47,6 +87,27 @@ Moss in wet hollows, reeds along the water, dry grass on the crests, verges by t
   it, with a rock surface under them.
 * **Fields** cuts polygons into strips of fields with balks between them, each strip sown with one
   of the chosen surfaces, and lays hay bales along them.
+* **Orchard, Vineyard, and Tree alley** lay regular rows of fruit trees or vines inside polygons
+  (with natural jitter, missing trees and ground surface), or a row of trees along both sides, only
+  the left side, or only the right side of a road or line.
+* **Wetland and marsh** uses terrain wetness and hollows to paint mud or peat and place reeds,
+  willows and fallen logs.
+* **Grid areas (*Cemetery*, *Parking lot*, *Container yard*)** fill polygons with regular rows and
+  aisles, optional aisle props, position and rotation jitter, 180° flips and noise-clustered gaps so
+  the layout looks natural rather than rigid.
+* **Roadblock and checkpoint** snaps and aligns to a road, line or map point in military, civilian
+  or mixed styles, placing barriers, wrecks, sandbags, hedgehogs, barbed wire and an optional guard
+  shed.
+* **Trenches** carves a zigzag trench into the terrain along a line, paints dirt on the mask and
+  adds parapet sandbags, timbers/crates and barbed wire in front.
+* **Tourist trail** follows a polyline or road (with smooth Bezier curves and side offset like
+  roads), paints a narrow ragged footpath, clears trees and bushes from the corridor (restoring them
+  if the generator is removed or re-run) and places colored trail marker poles, a start map board
+  and resting benches.
+* **Objects on bends** places objects only along the curved stretches of a road or line (defaulting to
+  metal highway guardrails with sloped end pieces on the outer side of bends). Set **Max curve radius**,
+  **Min bend angle**, **Side of the bend** (outer, inner or both), **From the middle**, **Extend ends**,
+  **Merge gaps** and **Spacing**. Drop it on a road (classic or generated), a drawn line, or the whole map.
 * **Road verges** follows roads or lines: a verge surface, bushes beyond it and now and then a
   sign, a row of posts (poles, lamps) and stops with a platform. Dropped on the map, it follows
   every road, every railway or both.
@@ -58,12 +119,22 @@ Moss in wet hollows, reeds along the water, dry grass on the crests, verges by t
   wrecks** turns them all (for models that face another way), and the random turn of cars in a
   jam and on the verge can be set. **Most metres from the middle** limits how far decals lie from
   the middle of the road, and **Keep decals inside the road** keeps wide ones nearer the middle so
-  their edges stay on the road.
+  their edges stay on the road. **Debris** throws rubble and other models beside the road: how many
+  **Per km**, **Nearest to the middle m** and **Furthest from the middle m**.
 * **Things round buildings** dresses the buildings already on the map by their kind: woodpiles,
   bins and kennels at houses, pallets, barrels and tyres at works, sandbags and crates at military
   buildings, hay and logs at farms. Some stand against the walls, along them, the others free
   nearby; none inside another building or on a road. The game's models do not say where their
   doors are, so a thing can end up in front of one: move it, or run again with another seed.
+* **Road damage zones** are the same generator laid on polygons: draw a shape over a part of the
+  map and drop *Road damage zone: light*, *medium* or *heavy* (in **Built-in > Generators > Objects
+  in areas**) on it. Only the roads inside the polygon are hurt, classic and generated ones;
+  bridges and tunnels are left alone. Light has cracks here and there, medium many breaks, a few
+  wrecks and some dirt, heavy shell craters, burn marks, crashed cars and rubble. Zones can lie one
+  inside another, such as a bombed quarter in a town that is worn all over: each adds its damage
+  and leaves the places another zone has used. Dropped on a shape layer, one generator makes a zone
+  of each of its polygons. How much of everything there is, and which models, can be changed in the
+  Details.
 * **Settlement** can take the game's buildings of a village, town, farm, industrial area or
   military base from the work drive, gives each building a yard with its own surface, and fences
   some of the plots, leaving the side to the street open.
@@ -75,3 +146,4 @@ Moss in wet hollows, reeds along the water, dry grass on the crests, verges by t
   you choose how far the piece before and the piece after a corner reach past it; *Corner object*
   stands a post or corner piece (for example `Wall_IndVar1_Pole` or `Wall_CBrk_Corner`) on every
   corner and stops the pieces at its sides. Both can be used together.
+

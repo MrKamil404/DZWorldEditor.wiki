@@ -21,3 +21,4 @@ new one, **Edit** selects, moves and deletes them; **Import...** reads them from
 list by name, text or type, double-click a key point (or click **Go to** in **Selected key point**)
 to fly the camera there, and edit its type, text, position, angle, size and properties. They are
 written to the `Names` of the world config on export, so the in-game map shows them.
+

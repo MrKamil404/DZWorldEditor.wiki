@@ -18,6 +18,9 @@
   Choose **Natural**, **Coastal** or **Murky** style and **Blending**.
 * **Clone brush** copies from another place of the satellite image or from a picture you load.
   Choose the source in the preview, then paint on the map.
+* **Paint only where** limits the clone, adjust and colour brushes, and **Fill shapes**, to ground of a
+  chosen height, slope, wetness, or distance to water and roads, as for the
+  [surface brush](Surfaces). Erasing ignores it.
 
 * **Colour correction** changes the colours of the whole image or of shapes, and can be changed
   later. **Use legacy** makes brightness and contrast work as Photoshop's legacy mode.
@@ -38,3 +41,4 @@ merge it into the one right under it, if that one is of the same brush and both 
 The image and the mask stay as they were; the merged modifier keeps the name of the lowest one, and
 undo splits them again. In team work only your own modifiers are merged: merging takes the upper
 one away, and a modifier of someone else would then go from their copy too.
+

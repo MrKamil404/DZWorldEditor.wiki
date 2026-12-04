@@ -1,7 +1,7 @@
 This guide walks through the window of DZ World Editor, the views, the tabs and the menus. Each
 tab has a page of its own:
 
-* [Objects](Objects): Select and Place, rows of walls and fences
+* [Objects](Objects): Select, Place and Forest, snapping objects to each other, rows of walls and fences
 * [Terrain](Terrain): Sculpt
 * [Surfaces](Surfaces): Paint, surfaces from the satellite, map surfaces
 * [Roads](Roads)
@@ -20,11 +20,11 @@ tab has a page of its own:
   has unsaved changes), *Check for updates* and the buttons of the window. Drag it to move the window,
   double click it to fill the screen. `Edit > Settings > Display > Own title bar` brings back the
   usual Windows title bar.
-* **Toolbar**: Save, Undo and Redo, the nine tabs (keys 1-9), the gizmo (Move, Rotate, Scale, Copy in
+* **Toolbar**: Save, Undo and Redo, the ten tabs (keys 1-9 and 0), the gizmo (Move, Rotate, Scale, Copy in
   a row, and World or Local axes), snapping (the grid: when on, moving along an arrow or over the
   ground goes by its step, 1 m at first, as Ctrl does while held; the angle step that Ctrl turns
-  by; **Ground**, objects that stick to the ground; and **Surface**, placing objects on top of other
-  objects, `Shift+End`), the views (3D, 2D, 3D | 2D) and **Build** and **Play**.
+  by; **Ground**, objects that stick to the ground; **Surface**, placing objects on top of other
+  objects, `Shift+End`; and **Snap**, objects pulled against the objects next to them, `K`), the views (3D, 2D, 3D | 2D) and **Build** and **Play**.
 * **Tools** (left): the settings of the current tab. The panel is named after the tab.
 * **Viewport**: the map in 3D, in 2D, or both side by side, with a thin yellow frame.
 * **Outliner** (right): terrain, mask and satellite modifiers, generators, roads and object
@@ -64,12 +64,28 @@ generator, road, shape, shape layer or model in the Outliner and choose **Move t
 fly to it.
 
 The bar at the top of each view chooses the shading (Lit, Satellite, Mask, Hillshade, Height,
-Slope â€” coloured by DayZ vehicle and foot thresholds, Object density, Water flow), wireframe, the speed of the camera, **Lighting** (sun, shadows), **Show** and **Camera**.
-**Lighting** also has **Time of day** and **Overcast**: the sun of that hour at the map's
-latitude and start date, weaker and with more fog under cloud. **Camera** also chooses whether
-the grass (clutter) draw distance uses the editor slider or the map's own **Map config**
-(`clutterDist` and `clutterGrid`). **Show** and the View menu turn parts of the map on and off: grass (G), objects (H), shapes
-(Shift+H), the land grid and texture tiles.
+Slope — coloured by DayZ vehicle and foot thresholds, Object density, Water flow), wireframe, the speed of the camera, **Lighting** (sun, shadows, atmosphere), **Show** and **Camera**.
+Each visual group (**Terrain look**, **Grass range**, **Sea and waves** in **Camera**, and
+**Atmosphere and sky** in **Lighting**) can use either the editor's own sliders or the map's
+**Map config** (`CfgWorlds`, falling back to the base world's defaults), with quick **Editor / Map config**
+switches and direct **Edit in Map config...** links:
+* **Terrain look (Map config)**: applies `fullDetailDist`, `noDetailDist`, `heightBlendingMode`,
+  `bicubicMode`, `midDetailTexture`, `terrainNormalTexture` (with its blend distances and power)
+  and **Outside terrain** (`OutsideTerrain` beyond the map edges, also toggleable under **Show**).
+* **Grass range (Map config)**: uses `clutterDist` and `clutterGrid`.
+* **Sea and waves (Map config)**: respects `hasOcean`, `MaxWave`, `waveAmplitude`, `waveFrequency`,
+  `waveOctaves`, `wavePersistence` and the ocean `.emat` material (`oceanNiceMaterial` / `oceanStormMaterial` / `oceanMaterial`). The tide slider and cycle always use the map's `MaxTide`.
+* **Lighting and Atmosphere (Map config)**: **Lighting** has a **Map config** preset button that
+  sets the sun from `startTime`, `startDate` and `latitude`, and **Atmosphere and sky** applies
+  `hazeDistCoef`, `hazeFogCoef`, `volFogOffset`, night `starsIntensity`, `atmosphereTexture` and `envTexture`.
+* **Top view**: can draw the zoom-adaptive **Map config grid (Zoom 1–3)** from `grid_steps` and jump
+  to the map's `centerPosition`.
+**Show** and the View menu turn parts of the map on and off: grass (G), objects (H), shapes
+(Shift+H), water, outside terrain, the land grid and texture tiles. **Road terrain markers** hides
+the circles at the terrain modifiers of roads; Shift+H hides them too, with the shapes and road lines.
+**3D view distance** under Shapes (also in the Shapes tool) sets how far from the camera the 3D view
+draws shapes, road lines and the circles of terrain modifiers. Selected ones always show, and at the
+largest value everything is drawn.
 
 `View > Full screen` (F11) gives the whole screen to the view; move the pointer to an edge for the
 panels. `View > View in a separate window` moves the view to a window of its own, for example on
@@ -94,23 +110,28 @@ Paints the surface mask, reads it from the satellite, stamps surfaces under obje
 
 Places models and object presets with a click or a brush. See [Objects](Objects#place).
 
-### 5 Roads
+### 5 Forest
 
-Roads and railways fitted from the game's own parts, with bridges, crossroads and roundabouts. See [Roads](Roads).
+Paints forests from forest presets with a brush, with the forest generator's slope, size and edge
+options, and lists the forest generators of the map. See [Objects](Objects#forest).
 
-### 6 Shapes
+### 6 Roads
+
+Roads and railways fitted from the game's own parts, with bridges, crossroads and roundabouts, and (experimental) generated roads with junctions at any angle. See [Roads](Roads).
+
+### 7 Shapes
 
 Polygons, polylines and points, from files or drawn, for generators and masks. See [Shapes and key points](Shapes-and-key-points).
 
-### 7 Key points
+### 8 Key points
 
 Named places of the map. See [Shapes and key points](Shapes-and-key-points#key-points).
 
-### 8 Satellite
+### 9 Satellite
 
 Bakes objects, decals and realistic water (ocean, rivers and ponds) into the satellite image, clone and colour brushes, colour correction and a satellite from the mask. See [Satellite image](Satellite-image).
 
-### 9 Mission
+### 0 Mission
 
 The server mission of the map: event and player spawns, territories, effect areas and the rest. It is
 an experimental feature; see [mission-editor.md](Mission-editor).
@@ -135,7 +156,11 @@ Generators for forests, water, fields, settlements, fences and more, and the Con
   objects, DayZ Editor `.dze` and Object Spawner JSON, a 2D player map PNG up to full map resolution
   with contours, roads, buildings, tree/bush canopy, grid and key points in a chosen font and size,
   shapes, server mission).
-* **Project settings**: name, size and the other settings of the map.
+* **Project settings**: name, size, tile surface limit (**Surfaces per tile**, with **Check tiles**,
+  excess-pixel highlighting and configurable **Fix options**) and the other settings of the map.
+  **Land cells per tile** sets how much ground one satellite and mask tile covers. **Auto** picks
+  tiles about as big as those of the vanilla maps; a map imported with a fine land grid gets
+  bigger tiles, as a WRP can name at most 65534 terrain materials.
 * **Map config**: the `CfgWorlds` entry written to `config.cpp`: the name the game shows, the world
   the map is built on, the sea and waves, atmosphere and sky, ambient sound map, navmesh settings,
   terrain blending and clutter, the map centre, latitude and longitude, the grid of the in-game map,
@@ -144,8 +169,23 @@ Generators for forests, water, fields, settlements, fences and more, and the Con
 ### Edit
 
 Undo and Redo name what they undo. **Settings** (Ctrl+,) has the paths of DayZ and DayZ Tools, the
-display and graphics, backups and the experimental features. **Keyboard shortcuts** (F1) changes
-every key, and which modifier keys the brushes use.
+display and graphics, backups, experimental features and **Shortcuts**. **Keyboard shortcuts** (Shift+F1)
+opens the shortcuts window directly; both let you search, spot conflicts, change every key and set
+which modifier keys the brushes use.
+
+**All commands** (F1, also in the Help menu) is a list you search by typing. It has the commands of
+the menus and the keyboard, with their keys. It also finds recent projects, key points and
+positions, and the models on the map. The arrow keys choose, Enter runs, Esc closes. With nothing
+typed, the commands you used last are on top; those that cannot run now are grey.
+
+**Find objects** (Ctrl+Shift+F) selects many objects at once; see [Objects](Objects#find-objects).
+
+The colours of the editor are in **Settings > Display**. **Theme** is *Dark* (the default),
+*Light*, *Midnight*, *Olive*, *Like Windows* (light or dark as Windows is set) or *Own colours*,
+where you choose the **Background** and the **Text colour** and the rest is made from them.
+**Accent colour** (what is chosen or active) is the theme's, the one of Windows, or your own.
+A text or accent colour that could not be seen on the background is made lighter or darker. What
+is drawn on the map (gizmos, outlines, labels) keeps its colours in every theme.
 
 ### Build
 
@@ -156,9 +196,13 @@ every key, and which modifier keys the brushes use.
   textures missing from the work drive, no satellite image, a wrong map id) and what is most
   likely a mistake (warnings: objects hanging over the ground or wholly under it, trees and
   buildings in the sea, objects outside the map, the same object twice in one place, houses
-  standing in one another, very dense areas with 800 or more objects in a 100 m square, roads without parts, a player start in the sea, errors of the mission).
-  A click goes to the place and selects the objects; doubled objects and those outside the map can
-  be deleted from the list. Building checks the map first and waits on errors until they are
+  standing in one another, trees and bushes inside buildings and on roads, very dense areas with 800 or more objects in a 100 m square, roads without parts, a player start in the sea, errors of the mission).
+  A click goes to the place and selects the objects; doubled objects, those outside the map and
+  plants in the way can be deleted from the list. Two buttons at the top put the whole map right at
+  once, and Undo takes it back: **Drop hanging objects** lets them down onto the ground with what
+  stands in them, and **Remove plants in the way** deletes trees and bushes inside buildings and on
+  roads. Ivy, fallen trees and plants in ruins stay. Locked layers are left alone. A generator that
+  is run again may put its plants back. Building checks the map first and waits on errors until they are
   fixed or you choose **Build anyway**; this can be turned off on the Build tab.
 
 The **Build** tab at the bottom shows what the build makes, its latest output and these settings:
@@ -171,5 +215,5 @@ The **Build** tab at the bottom shows what the build makes, its latest output an
 
 ### Language
 
-English, Polish and German, and any language added as a JSON file in the language folder. The editor
-starts in the language of Windows when it has it, and in English otherwise.
+English, Polish, German and Russian, and any language added as a JSON file in the language folder. The
+editor starts in the language of Windows when it has it, and in English otherwise.

@@ -3,7 +3,11 @@
 Paints the surface mask with the layers of the project, which come from the surfaces of
 `P:\dz\surfaces*` or a `layers.cfg`. The brush has the same shapes as in Sculpt, with edge noise and
 spray; the **Eyedropper** (or Alt) picks the surface under the pointer, and **Paint only on** limits
-the brush to one surface. **Surface under objects** stamps a surface under the objects, buildings by
+the brush to one surface. **Paint only where** limits it by the ground: height, slope, hollows and
+ridges, wetness, and the distance to water and to roads. Switch on the conditions you need and paint
+freely: mud stays in the hollows, rock on the steep slopes, gravel along the roads. The number at the
+right of each condition is the ground under the cursor, which helps to choose the range, and **Ragged
+edges** breaks up the border. Erasing ignores the conditions. **Surface under objects** stamps a surface under the objects, buildings by
 their footprint. With the **Geometry** patch shape, **Only what is above the ground** follows only the
 parts of each object above the terrain, so a rock sunk half into the ground paints round what shows
 of it, as baking into the satellite does. The lists of surfaces show the texture of each and have a search field.
@@ -11,6 +15,14 @@ of it, as baking into the satellite does. The lists of surfaces show the texture
 The game can draw only a limited number of surfaces on one texture tile. The brush does not add a
 surface to a tile that already has as many as the project allows (up to six), so what you paint is
 what the game shows. The *Mask* shading of the view shows the mask in its colours, as above.
+
+To check or lower the limit on an existing map, open `File > Project settings` and set **Surfaces
+per tile** (changing the limit does not alter the mask on its own). Click **Check tiles** to find
+tiles over the limit and turn on **Highlight excess pixels** to mark the exact over-limit pixels in
+both the 2D and 3D views alongside the tile outlines. Under **Fix options**, choose how excess
+pixels are replaced (**Nearest kept surface**, **Most used surface on tile**, or a specific
+**Layer**), mark surfaces as **Protect** or **Remove first** globally or for a single tile, and fix
+either **All tiles over the limit** or only the selected tile.
 
 **Surfaces as the game shows them** (on by default, in `Edit > Settings` under the surface blending, and in the Camera menu of the 3D view)
 draws the ground with the surfaces the built map will have. The game keeps the mask of each
@@ -53,3 +65,4 @@ the game, with its own grass (with previews), sounds and physics. **Change it fo
 surface of the game for this map. **Read the map's CfgSurfaces...** takes the surfaces of an existing
 config into the project. Export writes them to `surfaces/config.cpp` of the map, and the build packs
 it as `surfaces.pbo`.
+
